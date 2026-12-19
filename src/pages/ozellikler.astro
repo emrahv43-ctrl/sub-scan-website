@@ -21,16 +21,16 @@ const t = getTranslations('tr');
 
   <main class="relative z-10 pt-20 sm:pt-24 pb-16">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <nav class="text-xs text-white/55 mb-6" aria-label="Breadcrumb">
+      <nav class="text-xs text-white/75 mb-6" aria-label="Breadcrumb">
         <a href={t.path} class="hover:text-signal-cyan transition-colors">SubScan</a>
         <span class="mx-2">/</span>
-        <span class="text-white/60">Özellikler</span>
+        <span class="text-white/75">Özellikler</span>
       </nav>
 
       <div class="text-center mb-10 sm:mb-16">
-        <span class="text-xs font-mono text-signal-cyan tracking-widest">{t.features.section}</span>
+        <span class="text-xs font-mono text-signal-cyan">{t.features.section}</span>
         <h1 class="section-title mt-2">{t.features.title}</h1>
-        <p class="text-white/50 mt-4 max-w-2xl mx-auto text-sm sm:text-base px-2">
+        <p class="text-white/75 mt-4 max-w-2xl mx-auto text-sm sm:text-base px-2">
           {t.features.subtitle}
         </p>
       </div>
@@ -43,15 +43,15 @@ const t = getTranslations('tr');
 
     <div id="formatlar" class="max-w-6xl mx-auto px-4 sm:px-6 mt-16 sm:mt-24 pt-16 sm:pt-24 border-t border-white/5">
       <div class="text-center mb-10 sm:mb-16">
-        <span class="text-xs font-mono text-signal-cyan tracking-widest">{t.formats.section}</span>
+        <span class="text-xs font-mono text-signal-cyan">{t.formats.section}</span>
         <h2 class="section-title mt-2">{t.formats.title}</h2>
-        <p class="text-white/50 mt-4 text-sm sm:text-base">{t.formats.subtitle}</p>
+        <p class="text-white/75 mt-4 text-sm sm:text-base">{t.formats.subtitle}</p>
       </div>
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
         {t.formats.items.map(f => (
           <div class="glass-panel px-4 sm:px-5 py-3 sm:py-4 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 hover:border-signal-cyan/20 transition-colors">
             <span class="font-mono text-sm font-bold text-signal-cyan">{f.ext}</span>
-            <span class="text-sm text-white/55">{f.desc}</span>
+            <span class="text-sm text-white/75">{f.desc}</span>
           </div>
         ))}
       </div>

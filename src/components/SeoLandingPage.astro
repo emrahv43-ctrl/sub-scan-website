@@ -72,17 +72,17 @@ const structuredData = faqSchema ? [breadcrumbSchema, faqSchema] : [breadcrumbSc
   <main class="relative z-10 pt-20 sm:pt-24 pb-16">
     <div class="max-w-3xl mx-auto px-4 sm:px-6">
       <!-- Breadcrumb -->
-      <nav class="text-xs text-white/55 mb-6" aria-label="Breadcrumb">
+      <nav class="text-xs text-white/75 mb-6" aria-label="Breadcrumb">
         <a href={homeUrl} class="hover:text-signal-cyan transition-colors">SubScan</a>
         <span class="mx-2">/</span>
-        <span class="text-white/60">{page.footerLabel}</span>
+        <span class="text-white/75">{page.footerLabel}</span>
       </nav>
 
       <!-- Hero -->
       <header class="mb-10">
-        <span class="text-[10px] font-mono text-signal-cyan tracking-widest">{page.hero.badge}</span>
+        <span class="text-[13px] font-mono text-signal-cyan">{page.hero.badge}</span>
         <h1 class="text-2xl sm:text-4xl font-bold tracking-tight mt-2 mb-4">{page.hero.title}</h1>
-        <p class="text-white/50 text-sm sm:text-base leading-relaxed">{page.hero.subtitle}</p>
+        <p class="text-white/75 text-sm sm:text-base leading-relaxed">{page.hero.subtitle}</p>
       </header>
 
       <!-- Content sections -->
@@ -90,10 +90,10 @@ const structuredData = faqSchema ? [breadcrumbSchema, faqSchema] : [breadcrumbSc
         <section class="mb-8">
           <h2 class="text-lg sm:text-xl font-semibold text-white/90 mb-3">{section.title}</h2>
           {section.paragraphs.map(p => (
-            <p class="text-sm sm:text-base text-white/50 leading-relaxed mb-3">{p}</p>
+            <p class="text-sm sm:text-base text-white/75 leading-relaxed mb-3">{p}</p>
           ))}
           {section.bullets && (
-            <ul class="space-y-2 text-sm text-white/50">
+            <ul class="space-y-2 text-sm text-white/75">
               {section.bullets.map(item => (
                 <li class="flex gap-2">
                   <span class="text-signal-cyan flex-shrink-0">•</span>
@@ -113,9 +113,9 @@ const structuredData = faqSchema ? [breadcrumbSchema, faqSchema] : [breadcrumbSc
               <details class="group p-4 sm:p-5">
                 <summary class="font-medium text-sm sm:text-base text-white/90 cursor-pointer list-none flex justify-between gap-3">
                   {item.question}
-                  <span class="text-signal-cyan/60 group-open:rotate-45 transition-transform text-lg leading-none">+</span>
+                  <span class="text-signal-cyan group-open:rotate-45 transition-transform text-lg leading-none">+</span>
                 </summary>
-                <p class="text-sm text-white/50 mt-3 leading-relaxed">{item.answer}</p>
+                <p class="text-sm text-white/75 mt-3 leading-relaxed">{item.answer}</p>
               </details>
             ))}
           </div>
@@ -123,9 +123,9 @@ const structuredData = faqSchema ? [breadcrumbSchema, faqSchema] : [breadcrumbSc
       )}
 
       <!-- CTA -->
-      <section class="glass-panel p-6 sm:p-8 text-center neon-border mt-10">
+      <section class="glass-panel p-6 sm:p-8 text-center mt-10">
         <h2 class="text-lg sm:text-xl font-bold mb-2">{page.cta.title}</h2>
-        <p class="text-sm text-white/50 mb-5">{page.cta.subtitle}</p>
+        <p class="text-sm text-white/75 mb-5">{page.cta.subtitle}</p>
         <div class="flex flex-col sm:flex-row justify-center gap-3">
           <a href={waUrl} target="_blank" rel="noopener" class="btn-primary justify-center">
             {t.contact.whatsapp}
@@ -141,7 +141,7 @@ const structuredData = faqSchema ? [breadcrumbSchema, faqSchema] : [breadcrumbSc
 
       <!-- Back to home -->
       <p class="text-center mt-8">
-        <a href={homeUrl} class="text-sm text-white/55 hover:text-signal-cyan transition-colors">
+        <a href={homeUrl} class="text-sm text-white/75 hover:text-signal-cyan transition-colors">
           {t.footer.backHome}
         </a>
       </p>

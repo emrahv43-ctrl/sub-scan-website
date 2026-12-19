@@ -4,23 +4,27 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Açık tema: 'white' sınıfları koyu mürekkep rengidir; gerçek beyaz için text-[#fff] kullanın.
+        white: '#20150F',
+        paper: '#F2EFE9',
+        sun: '#FFAA00',
         ground: {
-          black: '#000000',
-          panel: '#0F0F0F',
-          work: '#111117',
+          black: '#EBE9E4',
+          panel: '#F8F7F4',
+          work: '#FFFFFF',
         },
         signal: {
-          cyan: '#40FFD0',
-          green: '#00E5A0',
+          cyan: '#A3452A',
+          green: '#8A3820',
         },
         accent: {
-          orange: '#FFAA00',
-          import: '#FF7A00',
+          orange: '#8F4E00',
+          import: '#A85400',
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'Consolas', 'monospace'],
+        sans: ['Archivo', 'IBM Plex Sans Arabic', 'Bahnschrift', 'system-ui', 'sans-serif'],
+        mono: ['Archivo', 'IBM Plex Sans Arabic', 'Bahnschrift', 'sans-serif'],
       },
       animation: {
         'grid-move': 'gridMove 20s linear infinite',
@@ -41,8 +45,8 @@ export default {
           '60%': { opacity: '0' },
         },
         pulseGlow: {
-          '0%, 100%': { opacity: '0.4', boxShadow: '0 0 20px rgba(64,255,208,0.2)' },
-          '50%': { opacity: '1', boxShadow: '0 0 40px rgba(64,255,208,0.5)' },
+          '0%, 100%': { opacity: '0.4', boxShadow: '0 0 20px rgba(163,69,42,0.2)' },
+          '50%': { opacity: '1', boxShadow: '0 0 40px rgba(163,69,42,0.5)' },
         },
         float: {
           '0%, 100%': { transform: 'translateY(0)' },

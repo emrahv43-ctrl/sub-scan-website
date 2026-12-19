@@ -1,11 +1,11 @@
 ---
+import '../styles/home.css';
 import type { Translations } from '../i18n/types';
+import { WHATSAPP, EMAIL } from '../i18n/types';
+import { homeCopy } from '../i18n/home';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import GridBackground from '../components/GridBackground.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import ProductSection from '../components/ProductSection.astro';
-import WorkflowSection from '../components/WorkflowSection.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 
 interface Props {
@@ -13,246 +13,107 @@ interface Props {
 }
 
 const { t } = Astro.props;
+const c = homeCopy[t.lang];
+const wa = (m: string) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(m)}`;
+const clips = ['canli', 'osiloskop', 'filtre', 'kayit'];
+const samples = ['prizma-yansima-radargram-03.png', 'yuzeysel-hedef-tespit-12.png', 'oda-yapisi-anomali-tespit-13.png', 'bosluk-void-olasilik-goruntusu-11.png', 'hiperbol-hedef-analizi-22.jpg', 'migration-filtre-sonucu-05.png', 'sgy-derinlik-profili-analiz-04.png'];
+const products = [{ id: 'masaustu', ...t.desktop }, { id: 'dipol', ...t.dipole }];
 ---
 
-<BaseLayout
-  lang={t.lang}
-  dir={t.dir}
-  locale={t.locale}
-  title={t.meta.title}
-  description={t.meta.description}
-  keywords={t.meta.keywords}
->
-  <GridBackground />
-  <Header t={t} />
+<BaseLayout lang={t.lang} dir={t.dir} locale={t.locale} title={t.meta.title} description={t.meta.description} keywords={t.meta.keywords}>
+  <Header t={t} over={true} />
+  <main class="home" dir={t.dir}>
+    <section id="hero">
+      <div class="w say">
+        <h1>{c.h1}</h1>
+        <div><p>{c.lead}</p><button class="btn sun" id="play" type="button">{c.watch}</button></div>
+      </div>
+      <svg class="hills" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 92C150 20 280 60 420 84S700 10 860 48s230 40 340 4V150H0Z" fill="#b9cdb9"/><path d="M0 118C200 70 330 120 520 108s300-58 680 6V150H0Z" fill="#8fae86"/></svg>
+      <canvas id="g" aria-hidden="true" data-targets={c.targets.join('|')} data-metre={c.metre}></canvas>
+      <div id="cart" tabindex="0" role="slider" aria-label={c.cart} aria-valuemin="0" aria-valuemax="100" aria-valuenow="5">
+        <svg viewBox="0 0 150 112"><path d="M38 70L4 8H-8" fill="none" stroke="#2b2522" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M-8 8H2" stroke="#f04e23" stroke-width="9" stroke-linecap="round"/><path d="M26 66h100v10H26z" fill="#2b2522"/><path d="M44 46h66l8 22v28H38V68z" fill="#3d3835"/><path d="M44 46h66l4 11H41z" fill="#5d5650"/><path d="M60 46c0-12 34-12 34 0" fill="none" stroke="#f04e23" stroke-width="6"/><path d="M52 78h50" stroke="#ffaa00" stroke-width="4"/>
+ <g class="wh" transform="translate(26 88)"><g><circle r="22" fill="#2f7fd1"/><circle r="14" fill="#1b1a1d"/><path d="M-13 0H13M0-13V13" stroke="#8f97a0" stroke-width="3"/></g></g><g class="wh" transform="translate(124 88)"><g><circle r="22" fill="#2f7fd1"/><circle r="14" fill="#1b1a1d"/><path d="M-13 0H13M0-13V13" stroke="#8f97a0" stroke-width="3"/></g></g></svg>
+      </div>
+      <div id="tip">{c.tip}</div>
+    </section>
 
-  <main class="relative z-10">
-    <!-- Hero -->
-    <section class="flex items-center pt-28 sm:pt-24 pb-4 sm:pb-6">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
-          <!-- Text -->
-          <div>
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full
-                        bg-signal-cyan/10 border border-signal-cyan/20 mb-4 sm:mb-6">
-              <span class="w-2 h-2 rounded-full bg-signal-cyan animate-pulse"></span>
-              <span class="text-[10px] sm:text-xs font-mono text-signal-cyan tracking-wider">{t.hero.badge}</span>
+    <section id="nasil">
+      <div class="w">
+        <h2>{c.how}</h2>
+        <div class="two">
+          <div id="steps">{c.steps.map((s, i) => <div class:list={['step', i === 0 && 'on']}><h3>{s.title}</h3><p>{s.text}</p></div>)}</div>
+          <div class="stick">
+            <div class="screen">
+              {clips.map((v, i) => <video src={`/medya/${v}.mp4`} poster={`/medya/${v}.jpg`} class:list={[i === 0 && 'on']} preload={i === 0 ? 'metadata' : 'none'} aria-label={c.screen} muted loop playsinline></video>)}
             </div>
-
-            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-4 sm:mb-6">
-              {t.hero.title1}
-              <br />
-              <span class="text-gradient neon-text">{t.hero.title2}</span>
-              <br />
-              {t.hero.title3}
-            </h1>
-
-            <p class="text-base sm:text-lg text-white/50 mb-6 sm:mb-8 max-w-lg leading-relaxed">
-              {t.hero.description}
-            </p>
-
-            <div class="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
-              <a href="/satin-al" class="btn-primary w-full sm:w-auto justify-center">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m-10 0a2 2 0 100 4 2 2 0 000-4zm10 0a2 2 0 100 4 2 2 0 000-4z"/>
-                </svg>
-                {t.hero.ctaDemo}
-              </a>
-              <a href="/ozellikler" class="btn-secondary w-full sm:w-auto justify-center">
-                {t.hero.ctaExplore}
-              </a>
-            </div>
-
-            <div class="mt-8 sm:mt-10 flex flex-wrap items-center gap-4 sm:gap-6 text-xs sm:text-sm text-white/50">
-              <div class="flex items-center gap-2">
-                <span class="text-signal-cyan font-mono font-bold">2</span> {t.hero.statPlatform}
-              </div>
-              <div class="w-px h-4 bg-white/10 hidden sm:block"></div>
-              <div class="flex items-center gap-2">
-                <span class="text-signal-cyan font-mono font-bold">2</span> {t.hero.statFormats}
-              </div>
-              <div class="w-px h-4 bg-white/10 hidden sm:block"></div>
-              <div class="flex items-center gap-2">
-                <span class="text-signal-cyan font-mono font-bold">70+</span> {t.hero.statFilters}
-              </div>
-            </div>
-
-            <div class="mt-6 sm:mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/45">
-              <span class="inline-flex items-center gap-1.5">
-                <svg class="w-4 h-4 text-signal-cyan shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                </svg>
-                {t.hero.trustDelivery}
-              </span>
-              <span class="inline-flex items-center gap-1.5">
-                <svg class="w-4 h-4 text-signal-cyan shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-                </svg>
-                {t.hero.trustSecurePayment}
-              </span>
-              <span class="inline-flex items-center gap-1.5">
-                <svg class="w-4 h-4 text-signal-cyan shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M5.636 5.636l3.536 3.536m0 5.656l-3.536 3.536M12 12m-3 0a3 3 0 106 0 3 3 0 10-6 0"/>
-                </svg>
-                {t.hero.trustSupport}
-              </span>
-            </div>
-          </div>
-
-          <!-- Device mockup -->
-          <div class="relative hidden sm:block">
-            <div class="absolute inset-0 bg-signal-cyan/10 blur-[100px] rounded-full"></div>
-            <div class="relative glass-panel neon-border p-1.5 sm:p-2 rounded-xl">
-              <div class="flex items-center gap-1.5 px-2.5 py-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
-              </div>
-              <div class="aspect-[16/10] rounded-lg bg-ground-work overflow-hidden">
-                <img
-                  src={t.desktop.screenshot}
-                  alt={t.desktop.screenshotAlt}
-                  loading="eager"
-                  class="w-full h-full object-cover object-top"
-                />
-              </div>
-            </div>
-            <div class="absolute -bottom-6 -right-4 sm:-right-8 w-24 sm:w-32
-                        glass-panel neon-border p-1 rounded-2xl shadow-2xl">
-              <div class="aspect-[9/16] rounded-xl bg-ground-work overflow-hidden">
-                <img
-                  src={t.android.screenshot}
-                  alt={t.android.screenshotAlt}
-                  loading="eager"
-                  class="w-full h-full object-cover object-top"
-                />
-              </div>
-            </div>
+            <div class="bar"><i></i></div>
           </div>
         </div>
       </div>
+      <svg class="edge" style="background:#a3452a;margin-top:-1px" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C120 8 210 58 350 36s190-30 330 2 220 26 320-6 140 8 200-4V70H0Z" fill="#e6bd74"/></svg>
     </section>
 
-    <!-- Pricing -->
-    <section id="fiyatlandirma" class="py-16 sm:py-24 border-t border-white/5">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="text-center mb-10 sm:mb-16">
-          <span class="text-xs font-mono text-signal-cyan tracking-widest">{t.pricing.section}</span>
-          <h2 class="section-title mt-2">{t.pricing.title}</h2>
-          <p class="text-white/50 mt-4 max-w-2xl mx-auto text-sm sm:text-base px-2">
-            {t.pricing.subtitle}
-          </p>
+    <section id="ornek">
+      <div class="w"><h2>{c.samples}</h2><p>{c.samplesText}</p></div>
+      <div class="reel" tabindex="0" role="region" aria-label={c.samples}>
+        {samples.map((f, i) => <figure><img src={`/gallery/processed/subscan-gpr-${f}`} alt={`${c.sampleNames[i]} — SubScan`} loading="lazy" /><figcaption>{c.sampleNames[i]}</figcaption></figure>)}
+      </div>
+    </section>
+    <svg class="edge" style="background:#e6bd74;margin-top:-1px" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24C140 60 260 10 420 34s240 30 380-4 260 34 400 0V70H0Z" fill="#ebe9e4"/></svg>
+
+    {products.map(p => (
+      <section id={p.id}>
+        <div class="w prod">
+          <div class="shot"><img src={p.screenshot} alt={p.screenshotAlt} loading="lazy" /></div>
+          <div><h2>{p.title}</h2><p>{p.subtitle}</p><ul>{p.features.map(f => <li>{f}</li>)}</ul></div>
         </div>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+      </section>
+    ))}
+    <svg class="edge" style="background:#ebe9e4;margin-top:-1px" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C120 8 210 58 350 36s190-30 330 2 220 26 320-6 140 8 200-4V70H0Z" fill="#3b2317"/></svg>
+
+    <section id="saha">
+      <div class="w">
+        <h2>{t.workflow.title}</h2><p>{t.workflow.subtitle}</p>
+        <div class="live"><p>{t.workflow.realtime.text}</p><a class="btn" href={wa(t.workflow.realtime.waMessage)} target="_blank" rel="noopener">{t.workflow.realtime.cta}</a></div>
+        {t.workflow.groups.map(g => (
+          <div class="flow"><h3>{g.title}</h3><dl>{g.items.map(i => <div><dt>{i.title}</dt><dd>{i.description}</dd></div>)}</dl></div>
+        ))}
+      </div>
+    </section>
+    <svg class="edge" style="background:#3b2317;margin-top:-1px" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24C140 60 260 10 420 34s240 30 380-4 260 34 400 0V70H0Z" fill="#ebe9e4"/></svg>
+
+    <section id="fiyatlandirma">
+      <div class="w">
+        <h2>{t.pricing.title}</h2><p class="sub">{t.pricing.subtitle} {t.pricing.priceNote}.</p>
+        <div id="rows">
           {t.pricing.items.map(item => (
-            <div class="glass-panel p-5 sm:p-6 flex flex-col hover:border-signal-cyan/20 transition-colors relative">
-              {item.comingSoon && (
-                <span class="absolute top-4 right-4 sm:right-5 text-[10px] font-mono tracking-widest text-accent-orange bg-accent-orange/10 border border-accent-orange/30 rounded-full px-2.5 py-1">
-                  {t.pricing.comingSoon}
-                </span>
-              )}
-              {item.promoLabel && !item.comingSoon && (
-                <span class="absolute top-4 right-4 sm:right-5 animate-pulse-glow text-[10px] font-mono tracking-widest text-signal-cyan bg-signal-cyan/10 border border-signal-cyan/30 rounded-full px-2.5 py-1">
-                  {item.promoLabel}
-                </span>
-              )}
-              <h3 class="text-base sm:text-lg font-bold text-white mb-2 pr-16">{item.name}</h3>
-              <p class="text-sm text-white/50 mb-1 flex-1">{item.description}</p>
-              {item.compatNote && (
-                <p class="text-[11px] text-white/35 mb-4">{item.compatNote}</p>
-              )}
-              <div class="flex items-end justify-between gap-3 mb-4">
-                <span class="text-2xl sm:text-3xl font-extrabold text-gradient neon-text">{item.price}</span>
-                <span class="text-[10px] text-white/40 font-mono mb-1">{t.pricing.priceNote}</span>
-              </div>
-              {item.comingSoon ? (
-                <span class="btn-primary justify-center text-sm opacity-40 cursor-not-allowed pointer-events-none select-none">
-                  {t.pricing.comingSoon}
-                </span>
-              ) : (
-                <a href={`/satin-al?sku=${item.sku}`} class="btn-primary justify-center text-sm">
-                  {t.pricing.cta}
-                </a>
-              )}
+            <div class="row">
+              <div><h3>{item.name}{(item.comingSoon || item.promoLabel) && <> <em>{item.comingSoon ? t.pricing.comingSoon : item.promoLabel}</em></>}</h3><p>{item.description}{item.compatNote && ` ${item.compatNote}.`}</p></div>
+              <b>{item.price}</b>
+              {item.comingSoon ? <span></span> : <a class="btn" href={`/satin-al?sku=${item.sku}`} aria-label={`${item.name} — ${t.pricing.cta}`}>{t.pricing.cta}</a>}
             </div>
           ))}
         </div>
+        <div class="trust">{t.trust.items.map(i => <div><b>{i.title}</b><p>{i.description}</p></div>)}</div>
+        <p class="safe">{t.trust.security.map(i => <span>{i.text}</span>)}</p>
+      </div>
+    </section>
+    <svg class="edge" style="background:#ebe9e4;margin-top:-1px" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44L90 22 210 48 330 18 470 40 590 12 740 46 860 24 1010 50 1110 20 1200 38V70H0Z" fill="#1b1a1d"/></svg>
+
+    <section id="son">
+      <div class="w">
+        <h2>{c.end}</h2>
+        <div class="go"><a class="btn sun" href={wa(t.contact.waMessage)} target="_blank" rel="noopener">{t.contact.whatsapp}</a><a class="btn ghost" href={`mailto:${EMAIL}`}>{t.contact.email}</a></div>
+        <small>{c.note}</small>
       </div>
     </section>
 
-    <!-- Desktop -->
-    <ProductSection
-      id="masaustu"
-      badge={t.desktop.badge}
-      title={t.desktop.title}
-      subtitle={t.desktop.subtitle}
-      features={t.desktop.features}
-      screenshot={t.desktop.screenshot}
-      screenshotAlt={t.desktop.screenshotAlt}
-      accentColor="cyan"
-      dir={t.dir}
-    />
-
-    <!-- Android -->
-    <ProductSection
-      id="android"
-      badge={t.android.badge}
-      title={t.android.title}
-      subtitle={t.android.subtitle}
-      features={t.android.features}
-      screenshot={t.android.screenshot}
-      screenshotAlt={t.android.screenshotAlt}
-      accentColor="orange"
-      reversed={true}
-      mobile={true}
-      dir={t.dir}
-    />
-
-    <!-- Dipole / Acik Anten -->
-    <ProductSection
-      id="dipol"
-      badge={t.dipole.badge}
-      title={t.dipole.title}
-      subtitle={t.dipole.subtitle}
-      features={t.dipole.features}
-      screenshot={t.dipole.screenshot}
-      screenshotAlt={t.dipole.screenshotAlt}
-      accentColor="cyan"
-      fit="contain"
-      dir={t.dir}
-    />
-
-    <!-- Field workflow -->
-    <WorkflowSection t={t} />
-
-    <!-- Trust -->
-    <section class="py-10 sm:py-14 border-t border-white/5">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6 sm:mb-8">
-          {t.trust.items.map(item => (
-            <div class="glass-panel p-4 sm:p-5 flex items-center gap-3">
-              <span class="text-xl sm:text-2xl leading-none">{item.icon}</span>
-              <div>
-                <h3 class="text-sm font-semibold text-white/90 mb-0.5">{item.title}</h3>
-                {item.description && (
-                  <p class="text-xs text-white/50 leading-relaxed">{item.description}</p>
-                )}
-              </div>
-            </div>
-          ))}
-        </div>
-        <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-white/45">
-          {t.trust.security.map(item => (
-            <span class="inline-flex items-center gap-1.5">
-              <span>{item.icon}</span>
-              {item.text}
-            </span>
-          ))}
-        </div>
-      </div>
-    </section>
+    <dialog id="dlg"><form method="dialog"><button class="btn sun">{c.close}</button></form><video src="/medya/anlatim.mp4" controls preload="none" playsinline></video></dialog>
   </main>
-
   <Footer t={t} />
   <WhatsAppButton message={t.contact.waMessage} />
 </BaseLayout>
+
+<script>
+  import '../scripts/home.ts';
+</script>

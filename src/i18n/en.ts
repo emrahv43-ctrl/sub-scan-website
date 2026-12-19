@@ -414,7 +414,7 @@ const en: Translations = {
   },
   footer: {
     description:
-      'Professional Android and desktop software for analyzing ground penetrating radar (GPR) data.',
+      'Professional desktop software for analyzing ground penetrating radar (GPR) data.',
     products: 'Products',
     guides: 'Guides',
     backHome: '← Home',

@@ -100,9 +100,9 @@ const alternates = [
   <main class="relative z-10 pt-20 sm:pt-24 pb-16">
     <section class="max-w-5xl mx-auto px-4 sm:px-6">
       <header class="mb-6 sm:mb-8 text-center">
-        <span class="text-[10px] font-mono text-signal-cyan tracking-widest">{page.badge}</span>
+        <span class="text-[13px] font-mono text-signal-cyan">{page.badge}</span>
         <h1 class="text-2xl sm:text-4xl font-bold tracking-tight mt-2 mb-3">{page.heading}</h1>
-        <p class="text-white/50 text-sm sm:text-base">{page.subtitle}</p>
+        <p class="text-white/75 text-sm sm:text-base">{page.subtitle}</p>
       </header>
 
       <div
@@ -114,7 +114,7 @@ const alternates = [
         data-label-loading={page.loading}
         data-label-error={page.error}
       >
-        <div id="brochure-status" class="text-center text-sm text-white/50 py-16">{page.loading}</div>
+        <div id="brochure-status" class="text-center text-sm text-white/75 py-16">{page.loading}</div>
 
         <div id="brochure-stage" class="hidden">
           <div class="brochure-spread">
@@ -131,7 +131,7 @@ const alternates = [
               ← {page.prev}
             </button>
 
-            <span id="brochure-counter" class="text-sm font-mono text-white/60 tabular-nums"></span>
+            <span id="brochure-counter" class="text-sm font-mono text-white/75 tabular-nums"></span>
 
             <button id="brochure-next" type="button" class="btn-secondary !py-2 !px-4 text-sm w-full sm:w-auto">
               {page.next} →
@@ -147,7 +147,7 @@ const alternates = [
       </div>
 
       <p class="text-center mt-6">
-        <a href={t.path} class="text-sm text-white/55 hover:text-signal-cyan transition-colors">
+        <a href={t.path} class="text-sm text-white/75 hover:text-signal-cyan transition-colors">
           {t.footer.backHome}
         </a>
       </p>
@@ -175,7 +175,7 @@ const alternates = [
     overflow: hidden;
     box-shadow:
       0 8px 32px rgba(0, 0, 0, 0.5),
-      inset 0 0 0 1px rgba(64, 255, 208, 0.05);
+      inset 0 0 0 1px rgba(163, 69, 42, 0.05);
     transition: transform 0.35s ease, opacity 0.35s ease;
   }
 

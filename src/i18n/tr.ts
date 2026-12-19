@@ -414,7 +414,7 @@ const tr: Translations = {
   },
   footer: {
     description:
-      'Yer altı radar (GPR) verilerini analiz etmek için profesyonel Android ve masaüstü yazılımı.',
+      'Yer altı radar (GPR) verilerini analiz etmek için profesyonel masaüstü yazılımı.',
     products: 'Ürünler',
     guides: 'Rehberler',
     backHome: '← Ana sayfa',
